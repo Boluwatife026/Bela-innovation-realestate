@@ -12,6 +12,8 @@ import {
   SEED_THREADS,
 } from "./data";
 
+export type AppSkin = "white" | "black";
+
 export const STORAGE_KEYS = {
   properties: "bela_next_properties_v1",
   audit: "bela_next_audit_v1",
@@ -19,6 +21,7 @@ export const STORAGE_KEYS = {
   session: "bela_next_session_v1",
   accounts: "bela_next_accounts_v1",
   threads: "bela_next_threads_v1",
+  skin: "bela_next_skin_v1",
 };
 
 export function safeLoad<T>(key: string, fallback: T): T {
@@ -83,6 +86,26 @@ export function loadSavedIds(): string[] {
 
 export function loadSession(): UserSession | null {
   return safeLoad<UserSession | null>(STORAGE_KEYS.session, null);
+}
+
+export function loadSkin(): AppSkin {
+  if (typeof window === "undefined") return "white";
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.skin);
+    if (raw === "black" || raw === '"black"') return "black";
+    return "white";
+  } catch {
+    return "white";
+  }
+}
+
+export function saveSkin(skin: AppSkin): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.skin, skin);
+  } catch {
+    // Ignore storage quota issues gracefully
+  }
 }
 
 export function formatNaira(amount: number): string {

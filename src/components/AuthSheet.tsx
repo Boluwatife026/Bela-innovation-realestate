@@ -78,7 +78,7 @@ export function AuthSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#111315]/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -86,12 +86,12 @@ export function AuthSheet({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-sheet-up w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-2xl p-5 sm:p-6 space-y-5"
+        className="animate-sheet-up w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-card border border-line shadow-2xl p-5 sm:p-6 space-y-5"
       >
-        <div className="mx-auto h-1.5 w-12 rounded-full bg-[#E5E7EB] sm:hidden" />
+        <div className="mx-auto h-1.5 w-12 rounded-full bg-line sm:hidden" />
 
         <div className="flex items-center justify-between">
-          <h2 className="text-[22px] font-bold tracking-[-0.02em] text-[#111315]">
+          <h2 className="text-[22px] font-bold tracking-[-0.02em] text-ink">
             {isStaff
               ? "Staff Portal Login"
               : registerMode
@@ -102,14 +102,14 @@ export function AuthSheet({
             type="button"
             onClick={onClose}
             aria-label="Close login"
-            className="w-11 h-11 rounded-full border border-[#E5E7EB] flex items-center justify-center text-[#111315] hover:bg-[#F6F7F9]"
+            className="w-11 h-11 rounded-full border border-line flex items-center justify-center text-ink hover:bg-subtle"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Dual Role Selector Pills */}
-        <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#F6F7F9] border border-[#E5E7EB]">
+        <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-subtle border border-line">
           <button
             type="button"
             onClick={() => {
@@ -119,8 +119,8 @@ export function AuthSheet({
             }}
             className={`min-h-[44px] rounded-lg text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-colors ${
               !isStaff
-                ? "bg-[#111315] text-[#FFFFFF]"
-                : "text-[#5E6470] hover:text-[#111315]"
+                ? "bg-primary text-primary-fg"
+                : "text-muted hover:text-ink"
             }`}
           >
             <User className="w-4 h-4" />
@@ -135,8 +135,8 @@ export function AuthSheet({
             }}
             className={`min-h-[44px] rounded-lg text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-colors ${
               isStaff
-                ? "bg-[#111315] text-[#FFFFFF]"
-                : "text-[#5E6470] hover:text-[#111315]"
+                ? "bg-primary text-primary-fg"
+                : "text-muted hover:text-ink"
             }`}
           >
             <Shield className="w-4 h-4" />
@@ -144,7 +144,7 @@ export function AuthSheet({
           </button>
         </div>
 
-        <p className="text-[14px] text-[#5E6470]">
+        <p className="text-[14px] text-muted">
           {isStaff
             ? "Bela Homes & Innovations staff can post properties, verify pending listings, and manage availability."
             : "Sign in to save homes, message verified landlords, and schedule viewings."}
@@ -155,7 +155,7 @@ export function AuthSheet({
             <div className="space-y-1.5">
               <label
                 htmlFor="authName"
-                className="block text-[14px] font-semibold text-[#111315]"
+                className="block text-[14px] font-semibold text-ink"
               >
                 Full Name
               </label>
@@ -166,7 +166,7 @@ export function AuthSheet({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Amara Okafor"
-                className="min-h-[48px] w-full px-4 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[16px] text-[#111315] focus:outline-none focus:border-[#111315]"
+                className="min-h-[48px] w-full px-4 rounded-xl border border-line bg-card text-[16px] text-ink placeholder:text-muted focus:outline-none focus:border-ink"
               />
             </div>
           )}
@@ -174,7 +174,7 @@ export function AuthSheet({
           <div className="space-y-1.5">
             <label
               htmlFor="authEmail"
-              className="block text-[14px] font-semibold text-[#111315]"
+              className="block text-[14px] font-semibold text-ink"
             >
               Email Address
             </label>
@@ -185,14 +185,14 @@ export function AuthSheet({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={isStaff ? "staff@belahomes.ng" : "client@belahomes.ng"}
-              className="min-h-[48px] w-full px-4 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[16px] text-[#111315] focus:outline-none focus:border-[#111315]"
+              className="min-h-[48px] w-full px-4 rounded-xl border border-line bg-card text-[16px] text-ink placeholder:text-muted focus:outline-none focus:border-ink"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="authPassword"
-              className="block text-[14px] font-semibold text-[#111315]"
+              className="block text-[14px] font-semibold text-ink"
             >
               Password
             </label>
@@ -203,17 +203,17 @@ export function AuthSheet({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="min-h-[48px] w-full px-4 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[16px] text-[#111315] focus:outline-none focus:border-[#111315]"
+              className="min-h-[48px] w-full px-4 rounded-xl border border-line bg-card text-[16px] text-ink placeholder:text-muted focus:outline-none focus:border-ink"
             />
           </div>
 
           {error && (
-            <p className="text-[14px] font-semibold text-[#B91C1C]">{error}</p>
+            <p className="text-[14px] font-semibold text-danger">{error}</p>
           )}
 
           <button
             type="submit"
-            className="min-h-[48px] w-full rounded-xl bg-[#111315] text-[#FFFFFF] text-[16px] font-semibold hover:bg-[#111315]/90 transition-colors"
+            className="min-h-[48px] w-full rounded-xl bg-primary text-primary-fg text-[16px] font-semibold hover:bg-primary/90 transition-colors"
           >
             {isStaff
               ? "Sign In to Staff Portal"
@@ -223,21 +223,21 @@ export function AuthSheet({
           </button>
         </form>
 
-        <div className="p-3.5 rounded-xl bg-[#F6F7F9] border border-[#E5E7EB] flex items-center justify-between gap-2">
-          <span className="text-[14px] text-[#5E6470]">
+        <div className="p-3.5 rounded-xl bg-subtle border border-line flex items-center justify-between gap-2">
+          <span className="text-[14px] text-muted">
             {isStaff ? "Demo Staff Account" : "Demo Client Account"}
           </span>
           <button
             type="button"
             onClick={handleDemoFill}
-            className="min-h-[40px] px-3.5 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] text-[14px] font-semibold text-[#111315] hover:bg-[#F6F7F9]"
+            className="min-h-[40px] px-3.5 rounded-lg border border-line bg-card text-[14px] font-semibold text-ink hover:bg-subtle"
           >
             Fill Demo
           </button>
         </div>
 
         {!isStaff && (
-          <div className="text-center text-[14px] text-[#5E6470]">
+          <div className="text-center text-[14px] text-muted">
             {registerMode ? "Already registered?" : "New to Bela Homes?"}{" "}
             <button
               type="button"
@@ -245,7 +245,7 @@ export function AuthSheet({
                 setRegisterMode(!registerMode);
                 setError("");
               }}
-              className="font-semibold text-[#111315] underline"
+              className="font-semibold text-ink underline"
             >
               {registerMode ? "Sign in instead" : "Create a User Account"}
             </button>

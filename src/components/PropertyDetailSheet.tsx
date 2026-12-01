@@ -56,20 +56,20 @@ interface PropertyDetailSheetProps {
 function renderAmenityIcon(label: string) {
   const lower = label.toLowerCase();
   if (lower.includes("power") || lower.includes("solar"))
-    return <Zap className="w-5 h-5 text-[#0D7A5F]" />;
+    return <Zap className="w-5 h-5 text-accent" />;
   if (lower.includes("wi-fi") || lower.includes("wifi"))
-    return <Wifi className="w-5 h-5 text-[#0D7A5F]" />;
+    return <Wifi className="w-5 h-5 text-accent" />;
   if (lower.includes("lock"))
-    return <Lock className="w-5 h-5 text-[#0D7A5F]" />;
+    return <Lock className="w-5 h-5 text-accent" />;
   if (lower.includes("pool") || lower.includes("lagoon"))
-    return <Waves className="w-5 h-5 text-[#0D7A5F]" />;
+    return <Waves className="w-5 h-5 text-accent" />;
   if (lower.includes("gym") || lower.includes("fitness"))
-    return <Dumbbell className="w-5 h-5 text-[#0D7A5F]" />;
+    return <Dumbbell className="w-5 h-5 text-accent" />;
   if (lower.includes("parking"))
-    return <Car className="w-5 h-5 text-[#0D7A5F]" />;
+    return <Car className="w-5 h-5 text-accent" />;
   if (lower.includes("garden"))
-    return <Trees className="w-5 h-5 text-[#0D7A5F]" />;
-  return <ShieldCheck className="w-5 h-5 text-[#0D7A5F]" />;
+    return <Trees className="w-5 h-5 text-accent" />;
+  return <ShieldCheck className="w-5 h-5 text-accent" />;
 }
 
 export function PropertyDetailSheet({
@@ -97,7 +97,7 @@ export function PropertyDetailSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#111315]/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -105,10 +105,10 @@ export function PropertyDetailSheet({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-sheet-up w-full sm:max-w-3xl rounded-t-3xl sm:rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-2xl max-h-[94vh] flex flex-col overflow-hidden"
+        className="animate-sheet-up w-full sm:max-w-3xl rounded-t-3xl sm:rounded-2xl bg-card border border-line shadow-2xl max-h-[94vh] flex flex-col overflow-hidden"
       >
         {/* Top Floating Controls over Gallery */}
-        <div className="relative aspect-[16/10] sm:aspect-[16/8] w-full bg-[#F6F7F9] shrink-0 overflow-hidden">
+        <div className="relative aspect-[16/10] sm:aspect-[16/8] w-full bg-subtle shrink-0 overflow-hidden">
           {images.length > 0 && (
             <img
               src={images[safeIndex]}
@@ -122,7 +122,7 @@ export function PropertyDetailSheet({
               type="button"
               onClick={onClose}
               aria-label="Close property details"
-              className="w-11 h-11 rounded-full bg-[#FFFFFF]/95 border border-[#E5E7EB] flex items-center justify-center text-[#111315] shadow-sm"
+              className="w-11 h-11 rounded-full bg-card/95 border border-line flex items-center justify-center text-ink shadow-sm"
             >
               <X className="w-5 h-5" />
             </button>
@@ -132,7 +132,7 @@ export function PropertyDetailSheet({
                 type="button"
                 onClick={() => onCopyShare(property.id)}
                 aria-label="Share property link"
-                className="w-11 h-11 rounded-full bg-[#FFFFFF]/95 border border-[#E5E7EB] flex items-center justify-center text-[#111315] shadow-sm"
+                className="w-11 h-11 rounded-full bg-card/95 border border-line flex items-center justify-center text-ink shadow-sm"
               >
                 <Share2 className="w-5 h-5" />
               </button>
@@ -140,11 +140,11 @@ export function PropertyDetailSheet({
                 type="button"
                 onClick={() => onToggleSave(property.id)}
                 aria-label="Save property"
-                className="w-11 h-11 rounded-full bg-[#FFFFFF]/95 border border-[#E5E7EB] flex items-center justify-center text-[#111315] shadow-sm"
+                className="w-11 h-11 rounded-full bg-card/95 border border-line flex items-center justify-center text-ink shadow-sm"
               >
                 <Heart
                   className={`w-5 h-5 ${
-                    isSaved ? "fill-[#0D7A5F] text-[#0D7A5F]" : "text-[#111315]"
+                    isSaved ? "fill-accent text-accent" : "text-ink"
                   }`}
                 />
               </button>
@@ -159,7 +159,7 @@ export function PropertyDetailSheet({
                   setImgIdx((safeIndex - 1 + images.length) % images.length)
                 }
                 aria-label="Previous photo"
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#FFFFFF]/90 border border-[#E5E7EB] flex items-center justify-center text-[#111315]"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-card/90 border border-line flex items-center justify-center text-ink"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -167,11 +167,11 @@ export function PropertyDetailSheet({
                 type="button"
                 onClick={() => setImgIdx((safeIndex + 1) % images.length)}
                 aria-label="Next photo"
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#FFFFFF]/90 border border-[#E5E7EB] flex items-center justify-center text-[#111315]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-card/90 border border-line flex items-center justify-center text-ink"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
-              <span className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-[#111315]/75 text-[#FFFFFF] text-[14px] font-medium">
+              <span className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/75 text-white text-[14px] font-medium">
                 {safeIndex + 1} / {images.length}
               </span>
             </>
@@ -183,93 +183,93 @@ export function PropertyDetailSheet({
           {/* Header Meta */}
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-[#F6F7F9] border border-[#E5E7EB] text-[14px] font-semibold text-[#111315]">
+              <span className="px-3 py-1 rounded-full bg-subtle border border-line text-[14px] font-semibold text-ink">
                 {property.listingType === "rent" ? "For Rent" : "For Sale"}
               </span>
-              <span className="px-3 py-1 rounded-full bg-[#F6F7F9] border border-[#E5E7EB] text-[14px] font-semibold text-[#111315]">
+              <span className="px-3 py-1 rounded-full bg-subtle border border-line text-[14px] font-semibold text-ink">
                 {property.availability}
               </span>
               {property.verificationStatus === "verified" ? (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D7A5F]/10 text-[#0D7A5F] text-[14px] font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/15 text-accent text-[14px] font-semibold">
                   <CheckCircle2 className="w-4 h-4" />
                   Bela Verified
                 </span>
               ) : (
-                <span className="px-3 py-1 rounded-full bg-[#F6F7F9] border border-[#E5E7EB] text-[14px] font-semibold text-[#5E6470]">
+                <span className="px-3 py-1 rounded-full bg-subtle border border-line text-[14px] font-semibold text-muted">
                   Pending Verification
                 </span>
               )}
-              <span className="text-[14px] font-mono text-[#5E6470]">
+              <span className="text-[14px] font-mono text-muted">
                 {property.id}
               </span>
             </div>
 
-            <h2 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-[#111315]">
+            <h2 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-ink">
               {property.title}
             </h2>
 
-            <p className="text-[16px] text-[#5E6470] flex items-center gap-1.5">
-              <MapPin className="w-5 h-5 shrink-0 text-[#5E6470]" />
+            <p className="text-[16px] text-muted flex items-center gap-1.5">
+              <MapPin className="w-5 h-5 shrink-0 text-muted" />
               {property.address}
             </p>
           </div>
 
           {/* Key Specs Strip */}
-          <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-[#F6F7F9] border border-[#E5E7EB]">
+          <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-subtle border border-line">
             <div className="flex items-center gap-2.5">
-              <BedDouble className="w-5 h-5 text-[#111315] shrink-0" />
+              <BedDouble className="w-5 h-5 text-ink shrink-0" />
               <div>
-                <div className="text-[16px] font-semibold text-[#111315]">
+                <div className="text-[16px] font-semibold text-ink">
                   {property.bedrooms}
                 </div>
-                <div className="text-[14px] text-[#5E6470]">Bedrooms</div>
+                <div className="text-[14px] text-muted">Bedrooms</div>
               </div>
             </div>
             <div className="flex items-center gap-2.5">
-              <Bath className="w-5 h-5 text-[#111315] shrink-0" />
+              <Bath className="w-5 h-5 text-ink shrink-0" />
               <div>
-                <div className="text-[16px] font-semibold text-[#111315]">
+                <div className="text-[16px] font-semibold text-ink">
                   {property.bathrooms}
                 </div>
-                <div className="text-[14px] text-[#5E6470]">Bathrooms</div>
+                <div className="text-[14px] text-muted">Bathrooms</div>
               </div>
             </div>
             <div className="flex items-center gap-2.5">
-              <Maximize2 className="w-5 h-5 text-[#111315] shrink-0" />
+              <Maximize2 className="w-5 h-5 text-ink shrink-0" />
               <div>
-                <div className="text-[16px] font-semibold text-[#111315]">
+                <div className="text-[16px] font-semibold text-ink">
                   {property.areaSqft.toLocaleString("en-NG")}
                 </div>
-                <div className="text-[14px] text-[#5E6470]">Sq Ft</div>
+                <div className="text-[14px] text-muted">Sq Ft</div>
               </div>
             </div>
           </div>
 
           {/* Description */}
           <div className="space-y-2">
-            <h3 className="text-[18px] font-semibold text-[#111315]">
+            <h3 className="text-[18px] font-semibold text-ink">
               About this home
             </h3>
-            <p className="text-[16px] text-[#5E6470] leading-[1.5]">
+            <p className="text-[16px] text-muted leading-[1.5]">
               {property.description}
             </p>
           </div>
 
           {/* Verified Landlord Card */}
-          <div className="p-4 rounded-2xl bg-[#F6F7F9] border border-[#E5E7EB] flex items-start justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-subtle border border-line flex items-start justify-between gap-3">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-[16px] font-semibold text-[#111315]">
+                <span className="text-[16px] font-semibold text-ink">
                   {property.landlordName}
                 </span>
                 {property.landlordVerified && (
-                  <span className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#0D7A5F]">
+                  <span className="inline-flex items-center gap-1 text-[14px] font-semibold text-accent">
                     <CheckCircle2 className="w-4 h-4" />
                     Verified Landlord
                   </span>
                 )}
               </div>
-              <p className="text-[14px] text-[#5E6470]">
+              <p className="text-[14px] text-muted">
                 {property.verificationStatus === "verified"
                   ? `${property.verificationNote} (${property.verifiedBy})`
                   : property.verificationNote}
@@ -279,14 +279,14 @@ export function PropertyDetailSheet({
 
           {/* Visual Amenity Grid */}
           <div className="space-y-3">
-            <h3 className="text-[18px] font-semibold text-[#111315]">
+            <h3 className="text-[18px] font-semibold text-ink">
               Amenities
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {property.amenities.map((item) => (
                 <div
                   key={item}
-                  className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] flex items-center gap-2.5 text-[14px] font-medium text-[#111315]"
+                  className="p-3 rounded-xl bg-card border border-line flex items-center gap-2.5 text-[14px] font-medium text-ink"
                 >
                   {renderAmenityIcon(item)}
                   <span className="truncate">{item}</span>
@@ -296,20 +296,20 @@ export function PropertyDetailSheet({
           </div>
 
           {/* Neighborhood Location & Map Directions */}
-          <div className="p-4 rounded-2xl bg-[#F6F7F9] border border-[#E5E7EB] space-y-3">
+          <div className="p-4 rounded-2xl bg-subtle border border-line space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h3 className="text-[18px] font-semibold text-[#111315]">
+                <h3 className="text-[18px] font-semibold text-ink">
                   Location &amp; Directions
                 </h3>
-                <p className="text-[14px] text-[#5E6470] font-mono">
+                <p className="text-[14px] text-muted font-mono">
                   GPS: {dirs.coordsText}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onCopyText(dirs.coordsText, "GPS coordinates copied!")}
-                className="min-h-[44px] px-3.5 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[14px] font-semibold text-[#111315] inline-flex items-center gap-1.5 hover:bg-[#F6F7F9]"
+                className="min-h-[44px] px-3.5 rounded-xl border border-line bg-card text-[14px] font-semibold text-ink inline-flex items-center gap-1.5 hover:bg-subtle"
               >
                 <Copy className="w-4 h-4" />
                 Copy GPS
@@ -321,7 +321,7 @@ export function PropertyDetailSheet({
                 href={dirs.googleDirections}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] px-4 rounded-xl bg-[#111315] text-[#FFFFFF] text-[14px] font-semibold inline-flex items-center gap-2 hover:bg-[#111315]/90"
+                className="min-h-[44px] px-4 rounded-xl bg-primary text-primary-fg text-[14px] font-semibold inline-flex items-center gap-2 hover:bg-primary/90"
               >
                 <Navigation className="w-4 h-4" />
                 Google Maps Directions
@@ -330,7 +330,7 @@ export function PropertyDetailSheet({
                 href={dirs.openStreetMap}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] px-4 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315] text-[14px] font-semibold inline-flex items-center gap-2 hover:bg-[#F6F7F9]"
+                className="min-h-[44px] px-4 rounded-xl border border-line bg-card text-ink text-[14px] font-semibold inline-flex items-center gap-2 hover:bg-subtle"
               >
                 <ExternalLink className="w-4 h-4" />
                 OpenStreetMap
@@ -339,12 +339,12 @@ export function PropertyDetailSheet({
           </div>
 
           {/* Exact Shareable Property Link */}
-          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] space-y-3">
+          <div className="p-4 rounded-2xl bg-card border border-line space-y-3">
             <div>
-              <h3 className="text-[18px] font-semibold text-[#111315]">
+              <h3 className="text-[18px] font-semibold text-ink">
                 Share Exact Property Link
               </h3>
-              <p className="text-[14px] text-[#5E6470]">
+              <p className="text-[14px] text-muted">
                 Anyone who opens this link jumps straight to {property.id}.
               </p>
             </div>
@@ -354,12 +354,12 @@ export function PropertyDetailSheet({
                 readOnly
                 value={shareUrl}
                 aria-label="Exact share link"
-                className="min-h-[44px] flex-1 px-3.5 rounded-xl border border-[#E5E7EB] bg-[#F6F7F9] text-[14px] text-[#111315] font-mono"
+                className="min-h-[44px] flex-1 px-3.5 rounded-xl border border-line bg-subtle text-[14px] text-ink font-mono"
               />
               <button
                 type="button"
                 onClick={() => onCopyShare(property.id)}
-                className="min-h-[44px] px-4 rounded-xl bg-[#111315] text-[#FFFFFF] text-[14px] font-semibold"
+                className="min-h-[44px] px-4 rounded-xl bg-primary text-primary-fg text-[14px] font-semibold"
               >
                 Copy
               </button>
@@ -368,7 +368,7 @@ export function PropertyDetailSheet({
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] px-4 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315] text-[14px] font-semibold inline-flex items-center gap-2 hover:bg-[#F6F7F9]"
+              className="min-h-[44px] px-4 rounded-xl border border-line bg-card text-ink text-[14px] font-semibold inline-flex items-center gap-2 hover:bg-subtle"
             >
               <MessageSquare className="w-4 h-4" />
               Share via WhatsApp
@@ -377,12 +377,12 @@ export function PropertyDetailSheet({
         </div>
 
         {/* Sticky Bottom Booking Bar */}
-        <div className="p-4 border-t border-[#E5E7EB] bg-[#FFFFFF] flex items-center justify-between gap-4 shrink-0">
+        <div className="p-4 border-t border-line bg-card flex items-center justify-between gap-4 shrink-0">
           <div>
-            <div className="font-mono tabular-nums text-[20px] sm:text-[22px] font-bold text-[#0D7A5F]">
+            <div className="font-mono tabular-nums text-[20px] sm:text-[22px] font-bold text-accent">
               {formatNaira(property.price)}
             </div>
-            <div className="text-[14px] text-[#5E6470]">
+            <div className="text-[14px] text-muted">
               {property.pricePeriod === "sale"
                 ? "Asking Price"
                 : `Rent ${formatPeriodLabel(property.pricePeriod)}`}
@@ -392,7 +392,7 @@ export function PropertyDetailSheet({
           <button
             type="button"
             onClick={() => onBookInspection(property)}
-            className="min-h-[48px] px-6 rounded-xl bg-[#111315] text-[#FFFFFF] text-[16px] font-semibold hover:bg-[#111315]/90 transition-colors"
+            className="min-h-[48px] px-6 rounded-xl bg-primary text-primary-fg text-[16px] font-semibold hover:bg-primary/90 transition-colors"
           >
             {property.listingType === "rent"
               ? "Book Inspection / Rent Now"

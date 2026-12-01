@@ -11,8 +11,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#FFFFFF",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#090A0B" },
+  ],
 };
+
+const SKIN_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('bela_next_skin_v1');if(s==='black'||s==='"black"'){document.documentElement.setAttribute('data-skin','black');}else{document.documentElement.setAttribute('data-skin','white');}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -20,8 +25,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-skin="white" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SKIN_INIT_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -33,7 +39,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-[#F6F7F9] text-[#111315] text-[16px] leading-[1.5] font-sans">
+      <body className="min-h-screen bg-page text-ink text-[16px] leading-[1.5] font-sans">
         {children}
       </body>
     </html>

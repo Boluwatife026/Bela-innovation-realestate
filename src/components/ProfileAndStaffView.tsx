@@ -228,9 +228,9 @@ export function ProfileAndStaffView({
   return (
     <div className="animate-page-in max-w-6xl mx-auto px-4 sm:px-6 py-5 pb-28 sm:pb-12 space-y-6">
       {/* Account & Dual Login Card */}
-      <div className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-card border border-line p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0D7A5F]">
+          <div className="inline-flex items-center gap-2 text-[14px] font-semibold text-accent">
             {isStaff ? (
               <>
                 <Shield className="w-4 h-4" />
@@ -243,10 +243,10 @@ export function ProfileAndStaffView({
               </>
             )}
           </div>
-          <h1 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-[#111315]">
+          <h1 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-ink">
             {session ? session.name : "Sign in to Bela Homes"}
           </h1>
-          <p className="text-[16px] text-[#5E6470]">
+          <p className="text-[16px] text-muted">
             {session
               ? `${session.email} • ${session.title}`
               : "Choose User Login to save and rent homes, or Staff Login to verify and post properties."}
@@ -259,14 +259,14 @@ export function ProfileAndStaffView({
               <button
                 type="button"
                 onClick={() => onOpenAuth("user")}
-                className="min-h-[44px] px-4 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315] text-[14px] font-semibold hover:bg-[#F6F7F9]"
+                className="min-h-[44px] px-4 rounded-xl border border-line bg-card text-ink text-[14px] font-semibold hover:bg-subtle"
               >
                 User Login
               </button>
               <button
                 type="button"
                 onClick={() => onOpenAuth("staff")}
-                className="min-h-[44px] px-4 rounded-xl bg-[#111315] text-[#FFFFFF] text-[14px] font-semibold hover:bg-[#111315]/90"
+                className="min-h-[44px] px-4 rounded-xl bg-primary text-primary-fg text-[14px] font-semibold hover:bg-primary/90"
               >
                 Staff Login
               </button>
@@ -276,14 +276,14 @@ export function ProfileAndStaffView({
               <button
                 type="button"
                 onClick={() => onOpenAuth(isStaff ? "user" : "staff")}
-                className="min-h-[44px] px-4 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315] text-[14px] font-semibold hover:bg-[#F6F7F9]"
+                className="min-h-[44px] px-4 rounded-xl border border-line bg-card text-ink text-[14px] font-semibold hover:bg-subtle"
               >
                 Switch to {isStaff ? "User" : "Staff"}
               </button>
               <button
                 type="button"
                 onClick={onLogout}
-                className="min-h-[44px] px-4 rounded-xl bg-[#111315] text-[#FFFFFF] text-[14px] font-semibold inline-flex items-center gap-2"
+                className="min-h-[44px] px-4 rounded-xl bg-primary text-primary-fg text-[14px] font-semibold inline-flex items-center gap-2"
               >
                 <LogOut className="w-4 h-4" />
                 Sign Out
@@ -297,31 +297,31 @@ export function ProfileAndStaffView({
       {!isStaff && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-5 space-y-2">
-              <div className="text-[14px] font-medium text-[#5E6470]">
+            <div className="rounded-2xl bg-card border border-line p-5 space-y-2">
+              <div className="text-[14px] font-medium text-muted">
                 Saved Homes
               </div>
-              <div className="font-mono text-[24px] font-bold text-[#111315]">
+              <div className="font-mono text-[24px] font-bold text-ink">
                 {savedCount}
               </div>
-              <p className="text-[14px] text-[#5E6470]">
+              <p className="text-[14px] text-muted">
                 Ready to inspect or share via exact link.
               </p>
             </div>
 
-            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-5 flex flex-col justify-between gap-3">
+            <div className="rounded-2xl bg-card border border-line p-5 flex flex-col justify-between gap-3">
               <div>
-                <h2 className="text-[18px] font-semibold text-[#111315]">
+                <h2 className="text-[18px] font-semibold text-ink">
                   List a Property
                 </h2>
-                <p className="text-[14px] text-[#5E6470]">
+                <p className="text-[14px] text-muted">
                   Submit your house or apartment for Bela staff verification.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowListForm(!showListForm)}
-                className="min-h-[44px] px-4 rounded-xl bg-[#111315] text-[#FFFFFF] text-[14px] font-semibold inline-flex items-center justify-center gap-2"
+                className="min-h-[44px] px-4 rounded-xl bg-primary text-primary-fg text-[14px] font-semibold inline-flex items-center justify-center gap-2"
               >
                 <Plus className="w-4 h-4" />
                 {showListForm ? "Hide Form" : "List a Property"}
@@ -336,27 +336,27 @@ export function ProfileAndStaffView({
         <div className="space-y-5">
           {/* KPI Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-4">
-              <div className="text-[14px] text-[#5E6470]">Total Listings</div>
-              <div className="font-mono text-[24px] font-bold text-[#111315] mt-1">
+            <div className="rounded-2xl bg-card border border-line p-4">
+              <div className="text-[14px] text-muted">Total Listings</div>
+              <div className="font-mono text-[24px] font-bold text-ink mt-1">
                 {properties.length}
               </div>
             </div>
-            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-4">
-              <div className="text-[14px] text-[#5E6470]">Verified Live</div>
-              <div className="font-mono text-[24px] font-bold text-[#0D7A5F] mt-1">
+            <div className="rounded-2xl bg-card border border-line p-4">
+              <div className="text-[14px] text-muted">Verified Live</div>
+              <div className="font-mono text-[24px] font-bold text-accent mt-1">
                 {verifiedCount}
               </div>
             </div>
-            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-4">
-              <div className="text-[14px] text-[#5E6470]">Pending Review</div>
-              <div className="font-mono text-[24px] font-bold text-[#111315] mt-1">
+            <div className="rounded-2xl bg-card border border-line p-4">
+              <div className="text-[14px] text-muted">Pending Review</div>
+              <div className="font-mono text-[24px] font-bold text-ink mt-1">
                 {pendingCount}
               </div>
             </div>
-            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-4">
-              <div className="text-[14px] text-[#5E6470]">Rented / Sold</div>
-              <div className="font-mono text-[24px] font-bold text-[#5E6470] mt-1">
+            <div className="rounded-2xl bg-card border border-line p-4">
+              <div className="text-[14px] text-muted">Rented / Sold</div>
+              <div className="font-mono text-[24px] font-bold text-muted mt-1">
                 {closedCount}
               </div>
             </div>
@@ -370,8 +370,8 @@ export function ProfileAndStaffView({
                 onClick={() => setStaffSection("queue")}
                 className={`min-h-[44px] px-4 rounded-xl text-[14px] font-semibold border ${
                   staffSection === "queue"
-                    ? "bg-[#111315] text-[#FFFFFF] border-[#111315]"
-                    : "bg-[#FFFFFF] text-[#111315] border-[#E5E7EB]"
+                    ? "bg-primary text-primary-fg border-primary"
+                    : "bg-card text-ink border-line"
                 }`}
               >
                 Verification Queue ({pendingCount})
@@ -385,8 +385,8 @@ export function ProfileAndStaffView({
                 }}
                 className={`min-h-[44px] px-4 rounded-xl text-[14px] font-semibold border inline-flex items-center gap-1.5 ${
                   staffSection === "post"
-                    ? "bg-[#111315] text-[#FFFFFF] border-[#111315]"
-                    : "bg-[#FFFFFF] text-[#111315] border-[#E5E7EB]"
+                    ? "bg-primary text-primary-fg border-primary"
+                    : "bg-card text-ink border-line"
                 }`}
               >
                 <Plus className="w-4 h-4" />
@@ -397,8 +397,8 @@ export function ProfileAndStaffView({
                 onClick={() => setStaffSection("audit")}
                 className={`min-h-[44px] px-4 rounded-xl text-[14px] font-semibold border inline-flex items-center gap-1.5 ${
                   staffSection === "audit"
-                    ? "bg-[#111315] text-[#FFFFFF] border-[#111315]"
-                    : "bg-[#FFFFFF] text-[#111315] border-[#E5E7EB]"
+                    ? "bg-primary text-primary-fg border-primary"
+                    : "bg-card text-ink border-line"
                 }`}
               >
                 <ClipboardList className="w-4 h-4" />
@@ -409,7 +409,7 @@ export function ProfileAndStaffView({
             <button
               type="button"
               onClick={onResetDemo}
-              className="min-h-[44px] px-4 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#5E6470] text-[14px] font-semibold inline-flex items-center gap-1.5 hover:text-[#111315]"
+              className="min-h-[44px] px-4 rounded-xl border border-line bg-card text-muted text-[14px] font-semibold inline-flex items-center gap-1.5 hover:text-ink"
             >
               <RotateCcw className="w-4 h-4" />
               Reset Demo
@@ -422,37 +422,37 @@ export function ProfileAndStaffView({
               {properties.map((prop) => (
                 <div
                   key={prop.id}
-                  className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                  className="rounded-2xl bg-card border border-line p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <img
                       src={prop.images[0]}
                       alt={prop.title}
-                      className="w-20 h-20 rounded-xl object-cover shrink-0 bg-[#F6F7F9]"
+                      className="w-20 h-20 rounded-xl object-cover shrink-0 bg-subtle"
                     />
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[14px] font-mono text-[#5E6470]">
+                        <span className="text-[14px] font-mono text-muted">
                           {prop.id}
                         </span>
                         <span
                           className={`text-[14px] font-semibold ${
                             prop.verificationStatus === "verified"
-                              ? "text-[#0D7A5F]"
+                              ? "text-accent"
                               : prop.verificationStatus === "rejected"
-                              ? "text-[#B91C1C]"
-                              : "text-[#111315]"
+                              ? "text-danger"
+                              : "text-ink"
                           }`}
                         >
                           • {prop.verificationStatus.toUpperCase()}
                         </span>
                       </div>
-                      <h3 className="text-[18px] font-semibold text-[#111315] truncate">
+                      <h3 className="text-[18px] font-semibold text-ink truncate">
                         {prop.title}
                       </h3>
-                      <p className="text-[14px] text-[#5E6470]">
+                      <p className="text-[14px] text-muted">
                         {prop.neighborhood}, {prop.city} •{" "}
-                        <span className="font-mono font-semibold text-[#111315]">
+                        <span className="font-mono font-semibold text-ink">
                           {formatNaira(prop.price)}
                         </span>
                       </p>
@@ -469,7 +469,7 @@ export function ProfileAndStaffView({
                           e.target.value as AvailabilityStatus
                         )
                       }
-                      className="min-h-[44px] px-3 rounded-xl border border-[#E5E7EB] bg-[#F6F7F9] text-[14px] font-semibold text-[#111315]"
+                      className="min-h-[44px] px-3 rounded-xl border border-line bg-subtle text-[14px] font-semibold text-ink"
                     >
                       <option value="Available">Available</option>
                       <option value="Rented">Rented</option>
@@ -486,7 +486,7 @@ export function ProfileAndStaffView({
                             "Title, physical site & landlord verified."
                           )
                         }
-                        className="min-h-[44px] px-4 rounded-xl bg-[#0D7A5F] text-[#FFFFFF] text-[14px] font-semibold inline-flex items-center gap-1.5"
+                        className="min-h-[44px] px-4 rounded-xl bg-accent text-white text-[14px] font-semibold inline-flex items-center gap-1.5"
                       >
                         <CheckCircle2 className="w-4 h-4" />
                         Verify
@@ -503,7 +503,7 @@ export function ProfileAndStaffView({
                             "Flagged during staff compliance review."
                           )
                         }
-                        className="min-h-[44px] px-3.5 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315] text-[14px] font-semibold inline-flex items-center gap-1.5 hover:bg-[#F6F7F9]"
+                        className="min-h-[44px] px-3.5 rounded-xl border border-line bg-card text-ink text-[14px] font-semibold inline-flex items-center gap-1.5 hover:bg-subtle"
                       >
                         <XCircle className="w-4 h-4" />
                         Reject
@@ -513,7 +513,7 @@ export function ProfileAndStaffView({
                     <button
                       type="button"
                       onClick={() => startEdit(prop)}
-                      className="min-h-[44px] px-3.5 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315] text-[14px] font-semibold hover:bg-[#F6F7F9]"
+                      className="min-h-[44px] px-3.5 rounded-xl border border-line bg-card text-ink text-[14px] font-semibold hover:bg-subtle"
                     >
                       Edit
                     </button>
@@ -522,7 +522,7 @@ export function ProfileAndStaffView({
                       type="button"
                       onClick={() => onShareProperty(prop.id)}
                       aria-label="Copy link"
-                      className="min-h-[44px] min-w-[44px] rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315] flex items-center justify-center hover:bg-[#F6F7F9]"
+                      className="min-h-[44px] min-w-[44px] rounded-xl border border-line bg-card text-ink flex items-center justify-center hover:bg-subtle"
                     >
                       <Share2 className="w-4 h-4" />
                     </button>
@@ -531,7 +531,7 @@ export function ProfileAndStaffView({
                       type="button"
                       onClick={() => onDeleteProperty(prop.id)}
                       aria-label="Delete listing"
-                      className="min-h-[44px] min-w-[44px] rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#5E6470] flex items-center justify-center hover:text-[#B91C1C]"
+                      className="min-h-[44px] min-w-[44px] rounded-xl border border-line bg-card text-muted flex items-center justify-center hover:text-danger"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -543,20 +543,20 @@ export function ProfileAndStaffView({
 
           {/* Audit Log */}
           {staffSection === "audit" && (
-            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-5 space-y-4">
+            <div className="rounded-2xl bg-card border border-line p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-[20px] font-semibold text-[#111315]">
+                  <h2 className="text-[20px] font-semibold text-ink">
                     Staff Activity &amp; Audit Log
                   </h2>
-                  <p className="text-[14px] text-[#5E6470]">
+                  <p className="text-[14px] text-muted">
                     Chronological verification, posting, and status history.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleExportCsv}
-                  className="min-h-[44px] px-4 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315] text-[14px] font-semibold inline-flex items-center gap-2 hover:bg-[#F6F7F9]"
+                  className="min-h-[44px] px-4 rounded-xl border border-line bg-card text-ink text-[14px] font-semibold inline-flex items-center gap-2 hover:bg-subtle"
                 >
                   <Download className="w-4 h-4" />
                   Export CSV
@@ -567,17 +567,17 @@ export function ProfileAndStaffView({
                 {auditLogs.map((log) => (
                   <div
                     key={log.id}
-                    className="p-3.5 rounded-xl bg-[#F6F7F9] border border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                    className="p-3.5 rounded-xl bg-subtle border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                   >
                     <div>
-                      <div className="text-[14px] font-semibold text-[#111315]">
+                      <div className="text-[14px] font-semibold text-ink">
                         {log.action} • {log.actor} ({log.propertyId})
                       </div>
-                      <div className="text-[14px] text-[#5E6470]">
+                      <div className="text-[14px] text-muted">
                         {log.details}
                       </div>
                     </div>
-                    <div className="text-[14px] font-mono text-[#5E6470] shrink-0">
+                    <div className="text-[14px] font-mono text-muted shrink-0">
                       {new Date(log.timestamp).toLocaleDateString("en-NG")}
                     </div>
                   </div>
@@ -592,17 +592,17 @@ export function ProfileAndStaffView({
       {(showListForm || (isStaff && staffSection === "post")) && (
         <form
           onSubmit={handleSubmitForm}
-          className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-5 sm:p-6 space-y-5"
+          className="rounded-2xl bg-card border border-line p-5 sm:p-6 space-y-5"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-[22px] font-bold tracking-[-0.02em] text-[#111315]">
+            <h2 className="text-[22px] font-bold tracking-[-0.02em] text-ink">
               {editingId ? `Edit ${editingId}` : "Post a Property"}
             </h2>
             {editingId && (
               <button
                 type="button"
                 onClick={resetForm}
-                className="min-h-[44px] px-4 rounded-xl border border-[#E5E7EB] text-[14px] font-semibold"
+                className="min-h-[44px] px-4 rounded-xl border border-line text-ink text-[14px] font-semibold"
               >
                 Cancel Edit
               </button>
@@ -611,7 +611,7 @@ export function ProfileAndStaffView({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2 space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Property Title
               </label>
               <input
@@ -620,13 +620,13 @@ export function ProfileAndStaffView({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Modern 3-Bed Smart Apartment in Lekki"
-                className="min-h-[48px] w-full px-4 rounded-xl border border-[#E5E7EB] text-[16px]"
+                className="min-h-[48px] w-full px-4 rounded-xl border border-line bg-card text-ink placeholder:text-muted text-[16px] focus:outline-none focus:border-ink"
               />
             </div>
 
             {/* Tap-to-select Rent/Sale Pills */}
             <div className="space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Listing Type
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -637,8 +637,8 @@ export function ProfileAndStaffView({
                     onClick={() => setListingType(lt)}
                     className={`min-h-[44px] rounded-xl text-[14px] font-semibold border ${
                       listingType === lt
-                        ? "bg-[#111315] text-[#FFFFFF] border-[#111315]"
-                        : "bg-[#FFFFFF] text-[#111315] border-[#E5E7EB]"
+                        ? "bg-primary text-primary-fg border-primary"
+                        : "bg-card text-ink border-line"
                     }`}
                   >
                     {lt === "rent" ? "For Rent" : "For Sale"}
@@ -649,13 +649,13 @@ export function ProfileAndStaffView({
 
             {/* Category Pills */}
             <div className="space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Category
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as PropertyCategory)}
-                className="min-h-[44px] w-full px-3.5 rounded-xl border border-[#E5E7EB] text-[16px]"
+                className="min-h-[44px] w-full px-3.5 rounded-xl border border-line bg-card text-ink text-[16px] focus:outline-none focus:border-ink"
               >
                 <option value="Apartments">Apartments</option>
                 <option value="Duplexes">Duplexes</option>
@@ -666,7 +666,7 @@ export function ProfileAndStaffView({
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Price (NGN ₦)
               </label>
               <input
@@ -675,12 +675,12 @@ export function ProfileAndStaffView({
                 min={1000}
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className="min-h-[48px] w-full px-4 rounded-xl border border-[#E5E7EB] font-mono text-[16px]"
+                className="min-h-[48px] w-full px-4 rounded-xl border border-line bg-card text-ink font-mono text-[16px] focus:outline-none focus:border-ink"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Area (Sq Ft)
               </label>
               <input
@@ -688,12 +688,12 @@ export function ProfileAndStaffView({
                 min={100}
                 value={areaSqft}
                 onChange={(e) => setAreaSqft(e.target.value)}
-                className="min-h-[48px] w-full px-4 rounded-xl border border-[#E5E7EB] font-mono text-[16px]"
+                className="min-h-[48px] w-full px-4 rounded-xl border border-line bg-card text-ink font-mono text-[16px] focus:outline-none focus:border-ink"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Bedrooms
               </label>
               <div className="grid grid-cols-5 gap-1.5">
@@ -704,8 +704,8 @@ export function ProfileAndStaffView({
                     onClick={() => setBedrooms(n)}
                     className={`min-h-[44px] rounded-xl text-[14px] font-semibold border ${
                       bedrooms === n
-                        ? "bg-[#111315] text-[#FFFFFF] border-[#111315]"
-                        : "bg-[#FFFFFF] text-[#111315] border-[#E5E7EB]"
+                        ? "bg-primary text-primary-fg border-primary"
+                        : "bg-card text-ink border-line"
                     }`}
                   >
                     {n}
@@ -715,7 +715,7 @@ export function ProfileAndStaffView({
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Bathrooms
               </label>
               <div className="grid grid-cols-5 gap-1.5">
@@ -726,8 +726,8 @@ export function ProfileAndStaffView({
                     onClick={() => setBathrooms(n)}
                     className={`min-h-[44px] rounded-xl text-[14px] font-semibold border ${
                       bathrooms === n
-                        ? "bg-[#111315] text-[#FFFFFF] border-[#111315]"
-                        : "bg-[#FFFFFF] text-[#111315] border-[#E5E7EB]"
+                        ? "bg-primary text-primary-fg border-primary"
+                        : "bg-card text-ink border-line"
                     }`}
                   >
                     {n}
@@ -738,7 +738,7 @@ export function ProfileAndStaffView({
 
             {/* District GPS Presets */}
             <div className="sm:col-span-2 space-y-2">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Quick District &amp; GPS Coordinates
               </label>
               <div className="flex flex-wrap gap-2">
@@ -752,9 +752,9 @@ export function ProfileAndStaffView({
                       setLat(String(d.lat));
                       setLng(String(d.lng));
                     }}
-                    className="min-h-[40px] px-3.5 rounded-full border border-[#E5E7EB] bg-[#F6F7F9] text-[14px] font-medium text-[#111315] inline-flex items-center gap-1.5 hover:border-[#111315]"
+                    className="min-h-[40px] px-3.5 rounded-full border border-line bg-subtle text-[14px] font-medium text-ink inline-flex items-center gap-1.5 hover:border-ink"
                   >
-                    <MapPin className="w-4 h-4 text-[#0D7A5F]" />
+                    <MapPin className="w-4 h-4 text-accent" />
                     {d.label}
                   </button>
                 ))}
@@ -762,7 +762,7 @@ export function ProfileAndStaffView({
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Neighborhood
               </label>
               <input
@@ -770,12 +770,12 @@ export function ProfileAndStaffView({
                 required
                 value={neighborhood}
                 onChange={(e) => setNeighborhood(e.target.value)}
-                className="min-h-[48px] w-full px-4 rounded-xl border border-[#E5E7EB] text-[16px]"
+                className="min-h-[48px] w-full px-4 rounded-xl border border-line bg-card text-ink text-[16px] focus:outline-none focus:border-ink"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Street Address
               </label>
               <input
@@ -784,36 +784,36 @@ export function ProfileAndStaffView({
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Plot 14 Admiralty Way, Lekki Phase 1"
-                className="min-h-[48px] w-full px-4 rounded-xl border border-[#E5E7EB] text-[16px]"
+                className="min-h-[48px] w-full px-4 rounded-xl border border-line bg-card text-ink placeholder:text-muted text-[16px] focus:outline-none focus:border-ink"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Latitude
               </label>
               <input
                 type="text"
                 value={lat}
                 onChange={(e) => setLat(e.target.value)}
-                className="min-h-[48px] w-full px-4 rounded-xl border border-[#E5E7EB] font-mono text-[16px]"
+                className="min-h-[48px] w-full px-4 rounded-xl border border-line bg-card text-ink font-mono text-[16px] focus:outline-none focus:border-ink"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Longitude
               </label>
               <input
                 type="text"
                 value={lng}
                 onChange={(e) => setLng(e.target.value)}
-                className="min-h-[48px] w-full px-4 rounded-xl border border-[#E5E7EB] font-mono text-[16px]"
+                className="min-h-[48px] w-full px-4 rounded-xl border border-line bg-card text-ink font-mono text-[16px] focus:outline-none focus:border-ink"
               />
             </div>
 
             <div className="sm:col-span-2 space-y-2">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Photo URL or Device Upload
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -822,9 +822,9 @@ export function ProfileAndStaffView({
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
                   placeholder="https://images.unsplash.com/..."
-                  className="min-h-[48px] flex-1 px-4 rounded-xl border border-[#E5E7EB] text-[16px]"
+                  className="min-h-[48px] flex-1 px-4 rounded-xl border border-line bg-card text-ink placeholder:text-muted text-[16px] focus:outline-none focus:border-ink"
                 />
-                <label className="min-h-[48px] px-4 rounded-xl border border-[#E5E7EB] bg-[#F6F7F9] text-[14px] font-semibold text-[#111315] inline-flex items-center justify-center gap-2 cursor-pointer">
+                <label className="min-h-[48px] px-4 rounded-xl border border-line bg-subtle text-[14px] font-semibold text-ink inline-flex items-center justify-center gap-2 cursor-pointer">
                   <Upload className="w-4 h-4" />
                   <span>{uploadedDataUrl ? "Photo Attached" : "Upload Photo"}</span>
                   <input
@@ -838,19 +838,19 @@ export function ProfileAndStaffView({
             </div>
 
             <div className="sm:col-span-2 space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Amenities (comma-separated)
               </label>
               <input
                 type="text"
                 value={amenitiesText}
                 onChange={(e) => setAmenitiesText(e.target.value)}
-                className="min-h-[48px] w-full px-4 rounded-xl border border-[#E5E7EB] text-[16px]"
+                className="min-h-[48px] w-full px-4 rounded-xl border border-line bg-card text-ink text-[16px] focus:outline-none focus:border-ink"
               />
             </div>
 
             <div className="sm:col-span-2 space-y-1.5">
-              <label className="block text-[14px] font-semibold text-[#111315]">
+              <label className="block text-[14px] font-semibold text-ink">
                 Description
               </label>
               <textarea
@@ -858,22 +858,22 @@ export function ProfileAndStaffView({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Highlight architectural finishes, title documents, and nearby landmarks..."
-                className="w-full p-4 rounded-xl border border-[#E5E7EB] text-[16px]"
+                className="w-full p-4 rounded-xl border border-line bg-card text-ink placeholder:text-muted text-[16px] focus:outline-none focus:border-ink"
               />
             </div>
 
             {isStaff && (
-              <div className="sm:col-span-2 flex items-center gap-3 p-3.5 rounded-xl bg-[#F6F7F9] border border-[#E5E7EB]">
+              <div className="sm:col-span-2 flex items-center gap-3 p-3.5 rounded-xl bg-subtle border border-line">
                 <input
                   id="staffVerifyCheck"
                   type="checkbox"
                   checked={publishVerified}
                   onChange={(e) => setPublishVerified(e.target.checked)}
-                  className="w-5 h-5 accent-[#0D7A5F]"
+                  className="w-5 h-5 accent-accent"
                 />
                 <label
                   htmlFor="staffVerifyCheck"
-                  className="text-[14px] font-semibold text-[#111315] cursor-pointer"
+                  className="text-[14px] font-semibold text-ink cursor-pointer"
                 >
                   Publish &amp; mark Bela Verified immediately
                 </label>
@@ -883,7 +883,7 @@ export function ProfileAndStaffView({
 
           <button
             type="submit"
-            className="min-h-[48px] w-full rounded-xl bg-[#111315] text-[#FFFFFF] text-[16px] font-semibold hover:bg-[#111315]/90"
+            className="min-h-[48px] w-full rounded-xl bg-primary text-primary-fg text-[16px] font-semibold hover:bg-primary/90"
           >
             {editingId
               ? "Save Property Changes"

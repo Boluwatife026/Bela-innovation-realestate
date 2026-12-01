@@ -7,9 +7,11 @@ import {
   List,
   Map as MapIcon,
   MessageSquare,
+  Moon,
   Search,
   Shield,
   SlidersHorizontal,
+  Sun,
   User,
 } from "lucide-react";
 import {
@@ -28,6 +30,7 @@ import {
   SEED_THREADS,
 } from "@/lib/data";
 import {
+  AppSkin,
   STORAGE_KEYS,
   getPropertyShareUrl,
   loadAccounts,
@@ -35,8 +38,10 @@ import {
   loadProperties,
   loadSavedIds,
   loadSession,
+  loadSkin,
   loadThreads,
   safeSave,
+  saveSkin,
 } from "@/lib/storage";
 import { PropertyCard, PropertyCardSkeleton } from "@/components/PropertyCard";
 import { InteractiveMap } from "@/components/InteractiveMap";
@@ -93,8 +98,17 @@ export default function BelaHomesMarketplacePage() {
 
   const [authSheetOpen, setAuthSheetOpen] = useState(false);
   const [authInitialRole, setAuthInitialRole] = useState<UserRole>("user");
+  const [skin, setSkin] = useState<AppSkin>("white");
 
   const [toast, setToast] = useState<string | null>(null);
+
+  const handleChangeSkin = (nextSkin: AppSkin) => {
+    setSkin(nextSkin);
+    saveSkin(nextSkin);
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute("data-skin", nextSkin);
+    }
+  };
 
   const notify = (message: string) => {
     setToast(message);
@@ -110,6 +124,9 @@ export default function BelaHomesMarketplacePage() {
     setSavedIds(loadSavedIds());
     setThreads(loadThreads());
     setSession(loadSession());
+    const initialSkin = loadSkin();
+    setSkin(initialSkin);
+    document.documentElement.setAttribute("data-skin", initialSkin);
     setMounted(true);
 
     // Handle exact property deep link (?property=BH-102)
@@ -544,23 +561,23 @@ export default function BelaHomesMarketplacePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F7F9] text-[#111315]">
+    <div className="min-h-screen flex flex-col bg-page text-ink transition-colors duration-200">
       {/* Sticky Top Header */}
-      <header className="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#E5E7EB]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-40 bg-card border-b border-line transition-colors duration-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => switchTab("explore")}
-            className="flex items-center gap-2.5 min-h-[44px] text-left"
+            className="flex items-center gap-2.5 min-h-[44px] text-left shrink-0"
           >
-            <span className="w-10 h-10 rounded-xl bg-[#111315] text-[#FFFFFF] flex items-center justify-center font-bold text-[16px] tracking-tight">
+            <span className="w-10 h-10 rounded-xl bg-primary text-primary-fg flex items-center justify-center font-bold text-[16px] tracking-tight transition-colors">
               BH
             </span>
             <div>
-              <div className="text-[16px] font-bold leading-tight text-[#111315]">
+              <div className="text-[16px] font-bold leading-tight text-ink">
                 Bela Homes
               </div>
-              <div className="text-[14px] text-[#0D7A5F] font-medium leading-tight">
+              <div className="text-[14px] text-accent font-medium leading-tight">
                 &amp; Innovations
               </div>
             </div>
@@ -597,8 +614,8 @@ export default function BelaHomesMarketplacePage() {
                   onClick={() => switchTab(item.id)}
                   className={`min-h-[44px] px-4 rounded-xl text-[15px] font-semibold inline-flex items-center gap-2 transition-colors ${
                     active
-                      ? "bg-[#111315] text-[#FFFFFF]"
-                      : "text-[#5E6470] hover:bg-[#F6F7F9] hover:text-[#111315]"
+                      ? "bg-primary text-primary-fg"
+                      : "text-muted hover:bg-subtle hover:text-ink"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -608,8 +625,44 @@ export default function BelaHomesMarketplacePage() {
             })}
           </nav>
 
-          {/* Dual Login / Session Controls */}
+          {/* Skin Switcher + Dual Login / Session Controls */}
           <div className="flex items-center gap-2">
+            {/* White / Black Skin Switcher */}
+            <div
+              role="group"
+              aria-label="Website skin"
+              className="inline-flex items-center p-1 rounded-full bg-subtle border border-line"
+            >
+              <button
+                type="button"
+                onClick={() => handleChangeSkin("white")}
+                aria-pressed={skin === "white"}
+                title="White skin"
+                className={`min-h-[36px] px-2.5 sm:px-3 rounded-full text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors ${
+                  skin === "white"
+                    ? "bg-primary text-primary-fg shadow-sm"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                <Sun className="w-4 h-4 shrink-0" />
+                <span className="hidden xl:inline">White</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleChangeSkin("black")}
+                aria-pressed={skin === "black"}
+                title="Black skin"
+                className={`min-h-[36px] px-2.5 sm:px-3 rounded-full text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors ${
+                  skin === "black"
+                    ? "bg-primary text-primary-fg shadow-sm"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                <Moon className="w-4 h-4 shrink-0" />
+                <span className="hidden xl:inline">Black</span>
+              </button>
+            </div>
+
             {!session ? (
               <>
                 <button
@@ -618,7 +671,7 @@ export default function BelaHomesMarketplacePage() {
                     setAuthInitialRole("user");
                     setAuthSheetOpen(true);
                   }}
-                  className="min-h-[44px] px-3.5 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[14px] font-semibold text-[#111315] hover:bg-[#F6F7F9]"
+                  className="min-h-[44px] px-3 sm:px-3.5 rounded-xl border border-line bg-card text-[14px] font-semibold text-ink hover:bg-subtle transition-colors"
                 >
                   User Login
                 </button>
@@ -628,7 +681,7 @@ export default function BelaHomesMarketplacePage() {
                     setAuthInitialRole("staff");
                     setAuthSheetOpen(true);
                   }}
-                  className="min-h-[44px] px-3.5 rounded-xl bg-[#111315] text-[14px] font-semibold text-[#FFFFFF] hover:bg-[#111315]/90"
+                  className="min-h-[44px] px-3 sm:px-3.5 rounded-xl bg-primary text-[14px] font-semibold text-primary-fg hover:bg-primary/90 transition-colors"
                 >
                   Staff Login
                 </button>
@@ -637,11 +690,11 @@ export default function BelaHomesMarketplacePage() {
               <button
                 type="button"
                 onClick={() => switchTab("profile")}
-                className="min-h-[44px] px-3.5 rounded-full border border-[#E5E7EB] bg-[#F6F7F9] text-[14px] font-semibold text-[#111315] inline-flex items-center gap-2"
+                className="min-h-[44px] px-3.5 rounded-full border border-line bg-subtle text-[14px] font-semibold text-ink inline-flex items-center gap-2 transition-colors"
               >
                 <span
                   className={`w-2.5 h-2.5 rounded-full ${
-                    session.role === "staff" ? "bg-[#0D7A5F]" : "bg-[#111315]"
+                    session.role === "staff" ? "bg-accent" : "bg-primary"
                   }`}
                 />
                 <span className="max-w-[130px] truncate">{session.name}</span>
@@ -658,8 +711,8 @@ export default function BelaHomesMarketplacePage() {
             {/* Uber-Style Floating Search Bar + Category Pills */}
             <div className="space-y-3">
               <div className="flex items-center gap-2.5">
-                <div className="flex-1 flex items-center bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl shadow-[0_4px_16px_rgba(17,19,21,0.06)] px-3.5 min-h-[54px] gap-3">
-                  <Search className="w-5 h-5 text-[#111315] shrink-0" />
+                <div className="flex-1 flex items-center bg-card border border-line rounded-2xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] px-3.5 min-h-[54px] gap-3">
+                  <Search className="w-5 h-5 text-ink shrink-0" />
                   <input
                     type="search"
                     value={filters.search}
@@ -668,13 +721,13 @@ export default function BelaHomesMarketplacePage() {
                     }
                     placeholder="Where do you want to live?"
                     aria-label="Where do you want to live?"
-                    className="w-full bg-transparent text-[16px] text-[#111315] placeholder:text-[#5E6470] focus:outline-none"
+                    className="w-full bg-transparent text-[16px] text-ink placeholder:text-muted focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setFilterSheetOpen(true)}
                     aria-label="Open filters"
-                    className="min-h-[44px] min-w-[44px] px-3 rounded-xl bg-[#F6F7F9] border border-[#E5E7EB] text-[#111315] text-[14px] font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 hover:bg-[#E5E7EB]/60"
+                    className="min-h-[44px] min-w-[44px] px-3 rounded-xl bg-subtle border border-line text-ink text-[14px] font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 hover:bg-line/60 transition-colors"
                   >
                     <SlidersHorizontal className="w-4 h-4" />
                     <span className="hidden sm:inline">Filters</span>
@@ -687,7 +740,7 @@ export default function BelaHomesMarketplacePage() {
                   onClick={() =>
                     setMobileMode((prev) => (prev === "list" ? "map" : "list"))
                   }
-                  className="lg:hidden min-h-[54px] px-4 rounded-2xl bg-[#111315] text-[#FFFFFF] text-[14px] font-semibold inline-flex items-center gap-2 shrink-0 shadow-md"
+                  className="lg:hidden min-h-[54px] px-4 rounded-2xl bg-primary text-primary-fg text-[14px] font-semibold inline-flex items-center gap-2 shrink-0 shadow-md"
                 >
                   {mobileMode === "list" ? (
                     <>
@@ -725,8 +778,8 @@ export default function BelaHomesMarketplacePage() {
                       }
                       className={`min-h-[44px] shrink-0 px-4 rounded-full text-[14px] font-semibold border transition-colors ${
                         active
-                          ? "bg-[#0D7A5F] text-[#FFFFFF] border-[#0D7A5F]"
-                          : "bg-[#FFFFFF] text-[#111315] border-[#E5E7EB] hover:bg-[#F6F7F9]"
+                          ? "bg-accent text-white border-accent"
+                          : "bg-card text-ink border-line hover:bg-subtle"
                       }`}
                     >
                       {pill}
@@ -738,10 +791,10 @@ export default function BelaHomesMarketplacePage() {
 
             {/* Section Header */}
             <div className="flex items-center justify-between gap-2 pt-1">
-              <h1 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-[#111315]">
+              <h1 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-ink">
                 Verified Homes
               </h1>
-              <span className="text-[14px] font-medium text-[#5E6470]">
+              <span className="text-[14px] font-medium text-muted">
                 {filteredProperties.length}{" "}
                 {filteredProperties.length === 1 ? "property" : "properties"}
               </span>
@@ -763,17 +816,17 @@ export default function BelaHomesMarketplacePage() {
                     <PropertyCardSkeleton />
                   </div>
                 ) : filteredProperties.length === 0 ? (
-                  <div className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-8 text-center space-y-3">
-                    <h2 className="text-[20px] font-semibold text-[#111315]">
+                  <div className="rounded-2xl bg-card border border-line p-8 text-center space-y-3">
+                    <h2 className="text-[20px] font-semibold text-ink">
                       No matching homes found
                     </h2>
-                    <p className="text-[16px] text-[#5E6470]">
+                    <p className="text-[16px] text-muted">
                       Adjust your budget slider or category pills to see more verified listings.
                     </p>
                     <button
                       type="button"
                       onClick={() => setFilters(INITIAL_FILTERS)}
-                      className="min-h-[44px] px-5 rounded-xl bg-[#111315] text-[#FFFFFF] text-[14px] font-semibold"
+                      className="min-h-[44px] px-5 rounded-xl bg-primary text-primary-fg text-[14px] font-semibold"
                     >
                       Reset Filters
                     </button>
@@ -823,10 +876,10 @@ export default function BelaHomesMarketplacePage() {
         {activeTab === "saved" && (
           <div className="animate-page-in max-w-6xl mx-auto px-4 sm:px-6 py-5 pb-28 md:pb-10 space-y-5">
             <div>
-              <h1 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-[#111315]">
+              <h1 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-ink">
                 Saved Homes
               </h1>
-              <p className="text-[16px] text-[#5E6470]">
+              <p className="text-[16px] text-muted">
                 Shortlisted apartments and houses ready to inspect or share.
               </p>
             </div>
@@ -837,17 +890,17 @@ export default function BelaHomesMarketplacePage() {
                 <PropertyCardSkeleton />
               </div>
             ) : savedProperties.length === 0 ? (
-              <div className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-8 text-center space-y-3">
-                <h2 className="text-[20px] font-semibold text-[#111315]">
+              <div className="rounded-2xl bg-card border border-line p-8 text-center space-y-3">
+                <h2 className="text-[20px] font-semibold text-ink">
                   No saved homes yet
                 </h2>
-                <p className="text-[16px] text-[#5E6470]">
+                <p className="text-[16px] text-muted">
                   Tap the heart icon on any listing in Explore to save it here.
                 </p>
                 <button
                   type="button"
                   onClick={() => switchTab("explore")}
-                  className="min-h-[44px] px-5 rounded-xl bg-[#111315] text-[#FFFFFF] text-[14px] font-semibold"
+                  className="min-h-[44px] px-5 rounded-xl bg-primary text-primary-fg text-[14px] font-semibold"
                 >
                   Explore Homes
                 </button>
@@ -902,7 +955,7 @@ export default function BelaHomesMarketplacePage() {
       {/* Fixed Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFFFFF] border-t border-[#E5E7EB] px-2 py-1.5 grid grid-cols-4 gap-1"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card border-t border-line px-2 py-1.5 grid grid-cols-4 gap-1 transition-colors"
       >
         {(
           [
@@ -924,7 +977,7 @@ export default function BelaHomesMarketplacePage() {
               type="button"
               onClick={() => switchTab(item.id)}
               className={`min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[14px] font-semibold transition-colors ${
-                active ? "text-[#0D7A5F]" : "text-[#5E6470]"
+                active ? "text-accent" : "text-muted"
               }`}
             >
               <Icon className="w-5 h-5" />
@@ -968,7 +1021,7 @@ export default function BelaHomesMarketplacePage() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#111315] text-[#FFFFFF] text-[14px] font-semibold shadow-xl"
+          className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-primary text-primary-fg text-[14px] font-semibold shadow-xl"
         >
           {toast}
         </div>

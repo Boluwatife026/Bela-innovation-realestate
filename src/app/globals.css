@@ -3,20 +3,68 @@
 @theme inline {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-page: var(--surface-page);
+  --color-card: var(--surface-card);
+  --color-subtle: var(--surface-subtle);
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-secondary);
+  --color-line: var(--border-default);
+  --color-primary: var(--btn-primary-bg);
+  --color-primary-fg: var(--btn-primary-text);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-danger: var(--danger);
 }
 
-:root {
+:root,
+html[data-skin="white"] {
   color-scheme: light;
+  --surface-page: #f6f7f9;
+  --surface-card: #ffffff;
+  --surface-subtle: #f6f7f9;
+  --ink-primary: #111315;
+  --ink-secondary: #5e6470;
+  --border-default: #e5e7eb;
+  --btn-primary-bg: #111315;
+  --btn-primary-text: #ffffff;
+  --accent: #0d7a5f;
+  --accent-hover: #0b6a52;
+  --danger: #b91c1c;
+  --map-bg: #f6f7f9;
+  --map-grid: #e5e7eb;
+  --map-road: #ffffff;
+  --map-water: #ebf1ef;
+}
+
+html[data-skin="black"] {
+  color-scheme: dark;
+  --surface-page: #090a0b;
+  --surface-card: #131518;
+  --surface-subtle: #1b1e23;
+  --ink-primary: #f5f7fa;
+  --ink-secondary: #9ca3af;
+  --border-default: #262a32;
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #090a0b;
+  --accent: #14a882;
+  --accent-hover: #109270;
+  --danger: #ef4444;
+  --map-bg: #0e1013;
+  --map-grid: #1e222a;
+  --map-road: #1a1e24;
+  --map-water: #0d231e;
 }
 
 html,
 body {
-  background-color: #f6f7f9;
-  color: #111315;
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Hide scrollbars cleanly for horizontal category pills */

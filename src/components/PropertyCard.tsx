@@ -60,14 +60,14 @@ export function PropertyCard({
   return (
     <article
       onClick={() => onSelect(property)}
-      className={`group cursor-pointer rounded-2xl bg-[#FFFFFF] border transition-all duration-200 overflow-hidden ${
+      className={`group cursor-pointer rounded-2xl bg-card border transition-all duration-200 overflow-hidden ${
         isHighlighted
-          ? "border-[#0D7A5F] shadow-[0_8px_24px_rgba(13,122,95,0.12)]"
-          : "border-[#E5E7EB] shadow-[0_2px_10px_rgba(17,19,21,0.04)] hover:shadow-[0_10px_28px_rgba(17,19,21,0.08)]"
+          ? "border-accent shadow-[0_8px_24px_rgba(13,122,95,0.16)]"
+          : "border-line shadow-[0_2px_10px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.12)]"
       }`}
     >
       {/* 16:10 Image Carousel */}
-      <div className="relative aspect-[16/10] w-full bg-[#F6F7F9] overflow-hidden">
+      <div className="relative aspect-[16/10] w-full bg-subtle overflow-hidden">
         {totalImages > 0 ? (
           <img
             src={images[imgIndex]}
@@ -76,26 +76,26 @@ export function PropertyCard({
             loading="lazy"
           />
         ) : (
-          <div className="h-full w-full flex items-center justify-center text-[14px] text-[#5E6470]">
+          <div className="h-full w-full flex items-center justify-center text-[14px] text-muted">
             No photo available
           </div>
         )}
 
         {/* Top Badges (strictly >= 14px text) */}
         <div className="absolute top-3 left-3 right-16 flex flex-wrap items-center gap-2 pointer-events-none">
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFFFFF]/95 text-[#111315] text-[14px] font-semibold shadow-sm">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-card/95 text-ink text-[14px] font-semibold shadow-sm">
             {property.listingType === "rent" ? "For Rent" : "For Sale"}
           </span>
 
           {property.verificationStatus === "verified" && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF]/95 text-[#0D7A5F] text-[14px] font-semibold shadow-sm">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card/95 text-accent text-[14px] font-semibold shadow-sm">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               Verified
             </span>
           )}
 
           {property.availability !== "Available" && (
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#111315] text-[#FFFFFF] text-[14px] font-semibold">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary text-primary-fg text-[14px] font-semibold">
               {property.availability}
             </span>
           )}
@@ -109,11 +109,11 @@ export function PropertyCard({
             onToggleSave(property.id);
           }}
           aria-label={isSaved ? "Remove from saved" : "Save property"}
-          className="absolute top-2.5 right-2.5 w-11 h-11 rounded-full bg-[#FFFFFF]/95 border border-[#E5E7EB] flex items-center justify-center text-[#111315] shadow-sm transition-transform active:scale-90 hover:bg-[#FFFFFF]"
+          className="absolute top-2.5 right-2.5 w-11 h-11 rounded-full bg-card/95 border border-line flex items-center justify-center text-ink shadow-sm transition-transform active:scale-90 hover:bg-card"
         >
           <Heart
             className={`w-5 h-5 transition-colors ${
-              isSaved ? "fill-[#0D7A5F] text-[#0D7A5F]" : "text-[#111315]"
+              isSaved ? "fill-accent text-accent" : "text-ink"
             }`}
           />
         </button>
@@ -125,7 +125,7 @@ export function PropertyCard({
               type="button"
               onClick={handlePrev}
               aria-label="Previous photo"
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#FFFFFF]/90 border border-[#E5E7EB] flex items-center justify-center text-[#111315] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-card/90 border border-line flex items-center justify-center text-ink opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -133,18 +133,18 @@ export function PropertyCard({
               type="button"
               onClick={handleNext}
               aria-label="Next photo"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#FFFFFF]/90 border border-[#E5E7EB] flex items-center justify-center text-[#111315] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-card/90 border border-line flex items-center justify-center text-ink opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
 
             {/* Carousel Dots */}
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#111315]/55">
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60">
               {images.map((_, idx) => (
                 <span
                   key={idx}
                   className={`h-1.5 rounded-full transition-all ${
-                    idx === imgIndex ? "w-4 bg-[#FFFFFF]" : "w-1.5 bg-[#FFFFFF]/55"
+                    idx === imgIndex ? "w-4 bg-white" : "w-1.5 bg-white/55"
                   }`}
                 />
               ))}
@@ -156,45 +156,45 @@ export function PropertyCard({
       {/* Card Content */}
       <div className="p-4 sm:p-5 space-y-2.5">
         <div className="flex items-baseline justify-between gap-3">
-          <div className="font-mono tabular-nums text-[20px] sm:text-[22px] font-bold text-[#111315] tracking-tight">
-            <span className="text-[#0D7A5F]">{formatNaira(property.price)}</span>
+          <div className="font-mono tabular-nums text-[20px] sm:text-[22px] font-bold text-ink tracking-tight">
+            <span className="text-accent">{formatNaira(property.price)}</span>
             {property.pricePeriod !== "sale" && (
-              <span className="text-[14px] font-sans font-medium text-[#5E6470] ml-1">
+              <span className="text-[14px] font-sans font-medium text-muted ml-1">
                 {formatPeriodLabel(property.pricePeriod)}
               </span>
             )}
           </div>
-          <span className="text-[14px] font-medium text-[#5E6470] shrink-0">
+          <span className="text-[14px] font-medium text-muted shrink-0">
             {property.category}
           </span>
         </div>
 
-        <h3 className="text-[18px] sm:text-[20px] font-semibold text-[#111315] leading-snug line-clamp-1">
+        <h3 className="text-[18px] sm:text-[20px] font-semibold text-ink leading-snug line-clamp-1">
           {property.title}
         </h3>
 
-        <div className="flex items-center gap-1.5 text-[14px] text-[#5E6470]">
-          <MapPin className="w-4 h-4 shrink-0 text-[#5E6470]" />
+        <div className="flex items-center gap-1.5 text-[14px] text-muted">
+          <MapPin className="w-4 h-4 shrink-0 text-muted" />
           <span className="truncate">
             {property.neighborhood}, {property.city}
           </span>
         </div>
 
-        <p className="text-[14px] font-medium text-[#5E6470]">
+        <p className="text-[14px] font-medium text-muted">
           {property.bedrooms} {property.bedrooms === 1 ? "Bed" : "Beds"} •{" "}
           {property.bathrooms} {property.bathrooms === 1 ? "Bath" : "Baths"} •{" "}
           {property.areaSqft.toLocaleString("en-NG")} sqft
         </p>
 
         {/* Clean Action Row (44px+ touch targets) */}
-        <div className="pt-2 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
+        <div className="pt-2 border-t border-line flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               onSelect(property);
             }}
-            className="min-h-[44px] px-4 rounded-xl bg-[#111315] text-[#FFFFFF] text-[14px] font-semibold hover:bg-[#111315]/90 transition-colors"
+            className="min-h-[44px] px-4 rounded-xl bg-primary text-primary-fg text-[14px] font-semibold hover:bg-primary/90 transition-colors"
           >
             View Home
           </button>
@@ -208,7 +208,7 @@ export function PropertyCard({
               onClick={(e) => e.stopPropagation()}
               aria-label="Enquire on WhatsApp"
               title="Enquire on WhatsApp"
-              className="min-h-[44px] min-w-[44px] px-3 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#0D7A5F] text-[14px] font-semibold flex items-center justify-center gap-1.5 hover:bg-[#0D7A5F]/8 hover:border-[#0D7A5F]/40 transition-colors"
+              className="min-h-[44px] min-w-[44px] px-3 rounded-xl border border-line bg-card text-accent text-[14px] font-semibold flex items-center justify-center gap-1.5 hover:bg-accent/10 hover:border-accent/40 transition-colors"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -230,7 +230,7 @@ export function PropertyCard({
                   onFocusMap(property);
                 }}
                 aria-label="Show on map"
-                className="min-h-[44px] min-w-[44px] px-3 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315] text-[14px] font-semibold flex items-center justify-center gap-1.5 hover:bg-[#F6F7F9]"
+                className="min-h-[44px] min-w-[44px] px-3 rounded-xl border border-line bg-card text-ink text-[14px] font-semibold flex items-center justify-center gap-1.5 hover:bg-subtle transition-colors"
               >
                 <MapPin className="w-4 h-4" />
                 <span className="hidden sm:inline">Map</span>
@@ -243,7 +243,7 @@ export function PropertyCard({
                 onShare(property.id);
               }}
               aria-label="Share exact property link"
-              className="min-h-[44px] min-w-[44px] px-3 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315] text-[14px] font-semibold flex items-center justify-center gap-1.5 hover:bg-[#F6F7F9]"
+              className="min-h-[44px] min-w-[44px] px-3 rounded-xl border border-line bg-card text-ink text-[14px] font-semibold flex items-center justify-center gap-1.5 hover:bg-subtle transition-colors"
             >
               <Share2 className="w-4 h-4" />
               <span className="hidden sm:inline">Share</span>
@@ -257,16 +257,16 @@ export function PropertyCard({
 
 export function PropertyCardSkeleton() {
   return (
-    <div className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] overflow-hidden animate-pulse">
-      <div className="aspect-[16/10] w-full bg-[#E5E7EB]" />
+    <div className="rounded-2xl bg-card border border-line overflow-hidden animate-pulse">
+      <div className="aspect-[16/10] w-full bg-line" />
       <div className="p-4 sm:p-5 space-y-3">
-        <div className="h-6 w-36 rounded-lg bg-[#E5E7EB]" />
-        <div className="h-5 w-3/4 rounded-lg bg-[#E5E7EB]" />
-        <div className="h-4 w-1/2 rounded-lg bg-[#F6F7F9]" />
-        <div className="h-4 w-2/3 rounded-lg bg-[#F6F7F9]" />
-        <div className="pt-2 border-t border-[#E5E7EB] flex justify-between">
-          <div className="h-11 w-28 rounded-xl bg-[#E5E7EB]" />
-          <div className="h-11 w-20 rounded-xl bg-[#F6F7F9]" />
+        <div className="h-6 w-36 rounded-lg bg-line" />
+        <div className="h-5 w-3/4 rounded-lg bg-line" />
+        <div className="h-4 w-1/2 rounded-lg bg-subtle" />
+        <div className="h-4 w-2/3 rounded-lg bg-subtle" />
+        <div className="pt-2 border-t border-line flex justify-between">
+          <div className="h-11 w-28 rounded-xl bg-line" />
+          <div className="h-11 w-20 rounded-xl bg-subtle" />
         </div>
       </div>
     </div>
