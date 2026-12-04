@@ -1,0 +1,159 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  user
+  staff
+}
+
+enum ListingType {
+  rent
+  sale
+}
+
+enum PricePeriod {
+  year
+  month
+  night
+  sale
+}
+
+enum AvailabilityStatus {
+  Available
+  Rented
+  Sold
+}
+
+enum VerificationStatus {
+  verified
+  pending
+  rejected
+}
+
+enum MessageSender {
+  user
+  agent
+}
+
+model User {
+  id           String          @id @default(cuid())
+  name         String
+  email        String          @unique
+  passwordHash String
+  role         UserRole        @default(user)
+  title        String          @default("Registered Client")
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  properties   Property[]      @relation("PropertyOwner")
+  savedItems   SavedProperty[]
+  threads      ChatThread[]
+
+  @@index([email])
+  @@index([role])
+}
+
+model Property {
+  id                 String             @id
+  title              String
+  listingType        ListingType
+  category           String
+  price              BigInt
+  pricePeriod        PricePeriod
+  city               String
+  neighborhood       String
+  address            String
+  lat                Float
+  lng                Float
+  bedrooms           Int
+  bathrooms          Int
+  areaSqft           Int
+  availability       AvailabilityStatus @default(Available)
+  verificationStatus VerificationStatus @default(pending)
+  verifiedBy         String?
+  verifiedAt         DateTime?
+  verificationNote   String             @default("")
+  images             String[]
+  amenities          String[]
+  description        String
+  landlordName       String
+  landlordVerified   Boolean            @default(false)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  createdBy          String
+
+  ownerId            String?
+  owner              User?              @relation("PropertyOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+
+  savedBy            SavedProperty[]
+  threads            ChatThread[]
+
+  @@index([verificationStatus, availability])
+  @@index([city, listingType])
+  @@index([createdAt])
+}
+
+model SavedProperty {
+  id         String   @id @default(cuid())
+  userId     String
+  propertyId String
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+  @@index([userId])
+}
+
+model ChatThread {
+  id            String        @id @default(cuid())
+  userId        String?
+  propertyId    String
+  propertyTitle String
+  neighborhood  String
+  contactName   String        @default("Bela Homes Customer Support")
+  contactRole   String        @default("Customer Service Team")
+  verified      Boolean       @default(true)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  user          User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  property      Property      @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  messages      ChatMessage[]
+
+  @@index([userId])
+  @@index([propertyId])
+}
+
+model ChatMessage {
+  id        String        @id @default(cuid())
+  threadId  String
+  sender    MessageSender
+  text      String
+  createdAt DateTime      @default(now())
+
+  thread    ChatThread    @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  timestamp  DateTime @default(now())
+  actor      String
+  role       String
+  action     String
+  propertyId String   @default("-")
+  details    String
+  ipAddress  String?
+
+  @@index([timestamp])
+  @@index([action])
+}

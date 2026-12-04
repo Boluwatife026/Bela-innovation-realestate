@@ -43,6 +43,7 @@ import {
   safeSave,
   saveSkin,
 } from "@/lib/storage";
+import { api } from "@/lib/api";
 import { PropertyCard, PropertyCardSkeleton } from "@/components/PropertyCard";
 import { InteractiveMap } from "@/components/InteractiveMap";
 import { FilterSheet } from "@/components/FilterSheet";
@@ -99,6 +100,7 @@ export default function BelaHomesMarketplacePage() {
   const [authSheetOpen, setAuthSheetOpen] = useState(false);
   const [authInitialRole, setAuthInitialRole] = useState<UserRole>("user");
   const [skin, setSkin] = useState<AppSkin>("white");
+  const [backendReady, setBackendReady] = useState(false);
 
   const [toast, setToast] = useState<string | null>(null);
 
@@ -117,37 +119,86 @@ export default function BelaHomesMarketplacePage() {
     }, 3000);
   };
 
+  const syncFromBackend = async (currentUser: UserSession | null) => {
+    const isStaffUser = currentUser?.role === "staff";
+    const [propsRes, savedRes, threadsRes, auditRes] = await Promise.all([
+      api.getProperties(isStaffUser),
+      currentUser ? api.getSaved() : Promise.resolve(null),
+      currentUser ? api.getThreads() : Promise.resolve(null),
+      isStaffUser ? api.getAuditLogs() : Promise.resolve(null),
+    ]);
+
+    if (propsRes.ok && propsRes.data) {
+      setProperties(propsRes.data.properties);
+    }
+    if (savedRes?.ok && savedRes.data) {
+      setSavedIds(savedRes.data.savedIds);
+    } else if (!currentUser) {
+      setSavedIds([]);
+    }
+    if (threadsRes?.ok && threadsRes.data) {
+      setThreads(threadsRes.data.threads);
+    } else if (!currentUser) {
+      setThreads([]);
+    }
+    if (auditRes?.ok && auditRes.data) {
+      setAuditLogs(auditRes.data.auditLogs);
+    }
+  };
+
   useEffect(() => {
-    const loadedProps = loadProperties();
-    setProperties(loadedProps);
-    setAuditLogs(loadAuditLogs());
-    setSavedIds(loadSavedIds());
-    setThreads(loadThreads());
-    setSession(loadSession());
     const initialSkin = loadSkin();
     setSkin(initialSkin);
     document.documentElement.setAttribute("data-skin", initialSkin);
-    setMounted(true);
 
-    // Handle exact property deep link (?property=BH-102)
-    try {
-      const url = new URL(window.location.href);
-      const deepId = url.searchParams.get("property");
-      if (deepId) {
-        const match = loadedProps.find(
-          (p) => p.id.toLowerCase() === deepId.toLowerCase()
-        );
-        if (match) {
-          setSelectedPinId(match.id);
-          setDetailProperty(match);
+    const bootstrap = async () => {
+      let loadedProps: Property[] = loadProperties();
+      const health = await api.health();
+
+      if (health.ok && health.data?.database === "connected") {
+        setBackendReady(true);
+        const meRes = await api.me();
+        const activeUser = meRes.ok && meRes.data ? meRes.data.user : null;
+        setSession(activeUser);
+
+        const propsRes = await api.getProperties(activeUser?.role === "staff");
+        if (propsRes.ok && propsRes.data) {
+          loadedProps = propsRes.data.properties;
+          setProperties(loadedProps);
         }
+        await syncFromBackend(activeUser);
+      } else {
+        setBackendReady(false);
+        setProperties(loadedProps);
+        setAuditLogs(loadAuditLogs());
+        setSavedIds(loadSavedIds());
+        setThreads(loadThreads());
+        setSession(loadSession());
       }
-    } catch {
-      // Ignore malformed URL
-    }
 
-    const timer = window.setTimeout(() => setIsLoadingFeed(false), 260);
-    return () => window.clearTimeout(timer);
+      setMounted(true);
+
+      // Handle exact property deep link (?property=BH-102)
+      try {
+        const url = new URL(window.location.href);
+        const deepId = url.searchParams.get("property");
+        if (deepId) {
+          const match = loadedProps.find(
+            (p) => p.id.toLowerCase() === deepId.toLowerCase()
+          );
+          if (match) {
+            setSelectedPinId(match.id);
+            setDetailProperty(match);
+          }
+        }
+      } catch {
+        // Ignore malformed URL
+      }
+
+      setIsLoadingFeed(false);
+    };
+
+    void bootstrap();
   }, []);
 
   const switchTab = (tab: AppTab) => {
@@ -216,7 +267,24 @@ export default function BelaHomesMarketplacePage() {
     copyText(url, `Copied exact share link for ${propertyId}!`);
   };
 
-  const handleToggleSave = (propertyId: string) => {
+  const handleToggleSave = async (propertyId: string) => {
+    if (backendReady) {
+      if (!session) {
+        setAuthInitialRole("user");
+        setAuthSheetOpen(true);
+        notify("Sign in to save homes to your shortlist");
+        return;
+      }
+      const res = await api.toggleSaved(propertyId);
+      if (res.ok && res.data) {
+        setSavedIds(res.data.savedIds);
+        notify(res.data.saved ? "Saved to your shortlist" : "Removed from Saved");
+      } else {
+        notify(res.error || "Unable to update saved list");
+      }
+      return;
+    }
+
     setSavedIds((prev) => {
       const exists = prev.includes(propertyId);
       const next = exists
@@ -251,7 +319,22 @@ export default function BelaHomesMarketplacePage() {
     });
   };
 
-  const handleLogin = (email: string, password: string, role: UserRole) => {
+  const handleLogin = async (email: string, password: string, role: UserRole) => {
+    if (backendReady) {
+      const res = await api.login(email, password, role);
+      if (!res.ok || !res.data) {
+        return { ok: false, error: res.error || "Invalid email or password." };
+      }
+      const nextSession = res.data.user;
+      setSession(nextSession);
+      await syncFromBackend(nextSession);
+      if (nextSession.role === "staff") {
+        setActiveTab("profile");
+      }
+      notify(`Signed in as ${nextSession.name}`);
+      return { ok: true };
+    }
+
     const cleanEmail = email.trim().toLowerCase();
     const accounts = loadAccounts();
     const match = accounts.find(
@@ -293,7 +376,19 @@ export default function BelaHomesMarketplacePage() {
     return { ok: true };
   };
 
-  const handleRegisterUser = (name: string, email: string, password: string) => {
+  const handleRegisterUser = async (name: string, email: string, password: string) => {
+    if (backendReady) {
+      const res = await api.register(name, email, password);
+      if (!res.ok || !res.data) {
+        return { ok: false, error: res.error || "Registration failed." };
+      }
+      const nextSession = res.data.user;
+      setSession(nextSession);
+      await syncFromBackend(nextSession);
+      notify(`Welcome, ${nextSession.name}!`);
+      return { ok: true };
+    }
+
     const cleanName = name.trim();
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanName || !cleanEmail || password.length < 4) {
@@ -326,7 +421,15 @@ export default function BelaHomesMarketplacePage() {
     return { ok: true };
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    if (backendReady) {
+      await api.logout();
+      setSession(null);
+      await syncFromBackend(null);
+      notify("Signed out");
+      return;
+    }
+
     if (session?.role === "staff") {
       appendAudit(
         session.name,
@@ -343,10 +446,44 @@ export default function BelaHomesMarketplacePage() {
     notify("Signed out");
   };
 
-  const handleCreateOrUpdateProperty = (
+  const handleCreateOrUpdateProperty = async (
     payload: Omit<Property, "id" | "createdAt" | "createdBy">,
     editId?: string
   ) => {
+    if (backendReady) {
+      if (!session) {
+        setAuthInitialRole("user");
+        setAuthSheetOpen(true);
+        notify("Please sign in to submit a property");
+        return;
+      }
+      if (editId) {
+        const res = await api.updateProperty(editId, payload);
+        if (!res.ok) {
+          notify(res.error || "Unable to update property");
+          return;
+        }
+        await syncFromBackend(session);
+        notify(`Updated ${editId}`);
+        return;
+      }
+      const res = await api.createProperty({
+        ...payload,
+        publishVerified: payload.verificationStatus === "verified",
+      });
+      if (!res.ok || !res.data) {
+        notify(res.error || "Unable to submit property");
+        return;
+      }
+      await syncFromBackend(session);
+      notify(
+        res.data.property.verificationStatus === "verified"
+          ? `Published & verified ${res.data.property.id}!`
+          : `Submitted ${res.data.property.id} for Bela Staff verification.`
+      );
+      return;
+    }
+
     const actorName = session?.name || "Client Submission";
     const actorRole = session?.role === "staff" ? "Staff" : "User";
 
@@ -402,11 +539,29 @@ export default function BelaHomesMarketplacePage() {
     );
   };
 
-  const handleVerifyDecision = (
+  const handleVerifyDecision = async (
     propertyId: string,
     decision: "verified" | "rejected",
     note: string
   ) => {
+    if (backendReady) {
+      const res = await api.updateProperty(propertyId, {
+        verificationStatus: decision,
+        verificationNote: note,
+      });
+      if (!res.ok) {
+        notify(res.error || "Action requires Staff privileges");
+        return;
+      }
+      await syncFromBackend(session);
+      notify(
+        decision === "verified"
+          ? `${propertyId} verified and live!`
+          : `${propertyId} marked rejected.`
+      );
+      return;
+    }
+
     const verifier = session
       ? `${session.name} (${session.title})`
       : "Bela Staff";
@@ -440,10 +595,21 @@ export default function BelaHomesMarketplacePage() {
     );
   };
 
-  const handleChangeAvailability = (
+  const handleChangeAvailability = async (
     propertyId: string,
     status: AvailabilityStatus
   ) => {
+    if (backendReady) {
+      const res = await api.updateProperty(propertyId, { availability: status });
+      if (!res.ok) {
+        notify(res.error || "Unable to update availability");
+        return;
+      }
+      await syncFromBackend(session);
+      notify(`${propertyId} marked ${status}`);
+      return;
+    }
+
     setProperties((prev) => {
       const next = prev.map((p) =>
         p.id === propertyId ? { ...p, availability: status } : p
@@ -461,7 +627,18 @@ export default function BelaHomesMarketplacePage() {
     notify(`${propertyId} marked ${status}`);
   };
 
-  const handleDeleteProperty = (propertyId: string) => {
+  const handleDeleteProperty = async (propertyId: string) => {
+    if (backendReady) {
+      const res = await api.deleteProperty(propertyId);
+      if (!res.ok) {
+        notify(res.error || "Unable to delete property");
+        return;
+      }
+      await syncFromBackend(session);
+      notify(`Deleted ${propertyId}`);
+      return;
+    }
+
     setProperties((prev) => {
       const next = prev.filter((p) => p.id !== propertyId);
       safeSave(STORAGE_KEYS.properties, next);
@@ -490,7 +667,22 @@ export default function BelaHomesMarketplacePage() {
     notify("Restored original Bela Homes demo listings");
   };
 
-  const handleSendMessage = (threadId: string, text: string) => {
+  const handleSendMessage = async (threadId: string, text: string) => {
+    if (backendReady) {
+      const res = await api.sendMessage(threadId, text);
+      if (!res.ok || !res.data) {
+        notify(res.error || "Unable to send message");
+        return;
+      }
+      const newMsg = res.data.message;
+      setThreads((prev) =>
+        prev.map((t) =>
+          t.id === threadId ? { ...t, messages: [...t.messages, newMsg] } : t
+        )
+      );
+      return;
+    }
+
     const nowLabel = new Date().toLocaleTimeString("en-NG", {
       hour: "numeric",
       minute: "2-digit",
@@ -517,7 +709,28 @@ export default function BelaHomesMarketplacePage() {
     });
   };
 
-  const handleBookInspection = (property: Property) => {
+  const handleBookInspection = async (property: Property) => {
+    if (backendReady) {
+      if (!session) {
+        setDetailProperty(null);
+        setAuthInitialRole("user");
+        setAuthSheetOpen(true);
+        notify("Please sign in to book an inspection");
+        return;
+      }
+      const res = await api.openThread(property.id);
+      if (!res.ok || !res.data) {
+        notify(res.error || "Unable to open inspection chat");
+        return;
+      }
+      await syncFromBackend(session);
+      setDetailProperty(null);
+      setActiveThreadId(res.data.thread.id);
+      setActiveTab("messages");
+      notify(`Inspection request opened in Messages for ${property.id}`);
+      return;
+    }
+
     let existing = threads.find((t) => t.propertyId === property.id);
     if (!existing) {
       existing = {

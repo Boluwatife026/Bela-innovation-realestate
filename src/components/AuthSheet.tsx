@@ -12,12 +12,12 @@ interface AuthSheetProps {
     email: string,
     password: string,
     role: UserRole
-  ) => { ok: boolean; error?: string };
+  ) => Promise<{ ok: boolean; error?: string }> | { ok: boolean; error?: string };
   onRegisterUser: (
     name: string,
     email: string,
     password: string
-  ) => { ok: boolean; error?: string };
+  ) => Promise<{ ok: boolean; error?: string }> | { ok: boolean; error?: string };
 }
 
 export function AuthSheet({
@@ -33,6 +33,7 @@ export function AuthSheet({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   React.useEffect(() => {
     if (open) {
@@ -58,22 +59,28 @@ export function AuthSheet({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setError("");
-    const result =
-      !isStaff && registerMode
-        ? onRegisterUser(name, email, password)
-        : onLogin(email, password, role);
+    setSubmitting(true);
+    try {
+      const result =
+        !isStaff && registerMode
+          ? await onRegisterUser(name, email, password)
+          : await onLogin(email, password, role);
 
-    if (!result.ok) {
-      setError(result.error || "Sign in failed.");
-      return;
+      if (!result.ok) {
+        setError(result.error || "Sign in failed.");
+        return;
+      }
+      setName("");
+      setEmail("");
+      setPassword("");
+      onClose();
+    } finally {
+      setSubmitting(false);
     }
-    setName("");
-    setEmail("");
-    setPassword("");
-    onClose();
   };
 
   return (
@@ -213,9 +220,12 @@ export function AuthSheet({
 
           <button
             type="submit"
-            className="min-h-[48px] w-full rounded-xl bg-primary text-primary-fg text-[16px] font-semibold hover:bg-primary/90 transition-colors"
+            disabled={submitting}
+            className="min-h-[48px] w-full rounded-xl bg-primary text-primary-fg text-[16px] font-semibold hover:bg-primary/90 disabled:opacity-60 transition-colors"
           >
-            {isStaff
+            {submitting
+              ? "Please wait..."
+              : isStaff
               ? "Sign In to Staff Portal"
               : registerMode
               ? "Create Account"
